@@ -1,0 +1,4 @@
+﻿[install]
+saveTextLockfile = true
+# Delay installing newly published packages by 24 hours.
+minimumReleaseAge = 86400

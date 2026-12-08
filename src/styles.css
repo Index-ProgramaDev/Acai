@@ -1,0 +1,129 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-plum: var(--plum);
+  --color-plum-foreground: var(--plum-foreground);
+  --color-grape: var(--grape);
+  --color-cream: var(--cream);
+  --color-warm: var(--warm);
+  --color-guava: var(--guava);
+  --color-mango: var(--mango);
+}
+
+:root {
+  --radius: 0.5rem;
+  --plum: oklch(0.22 0.07 330);
+  --plum-foreground: oklch(0.96 0.015 85);
+  --grape: oklch(0.42 0.14 310);
+  --cream: oklch(0.96 0.015 85);
+  --warm: oklch(0.99 0.008 85);
+  --guava: oklch(0.73 0.13 30);
+  --mango: oklch(0.84 0.12 83);
+
+  --background: var(--cream);
+  --foreground: var(--plum);
+  --card: var(--warm);
+  --card-foreground: var(--plum);
+  --popover: var(--warm);
+  --popover-foreground: var(--plum);
+  --primary: var(--plum);
+  --primary-foreground: var(--cream);
+  --secondary: oklch(0.92 0.025 80);
+  --secondary-foreground: var(--plum);
+  --muted: oklch(0.92 0.02 80);
+  --muted-foreground: oklch(0.42 0.05 330);
+  --accent: var(--guava);
+  --accent-foreground: var(--plum);
+  --destructive: oklch(0.55 0.2 27);
+  --destructive-foreground: var(--warm);
+  --border: oklch(0.22 0.07 330 / 14%);
+  --input: oklch(0.22 0.07 330 / 22%);
+  --ring: var(--grape);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.03em; }
+  :focus-visible { outline: 2px solid var(--grape); outline-offset: 3px; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.85rem 1.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: background-color .2s, color .2s, transform .2s, border-color .2s;
+  &:active { transform: scale(0.97); }
+  &:disabled { opacity: .45; pointer-events: none; }
+}
+@utility btn-plum {
+  background: var(--plum); color: var(--cream);
+  &:hover { background: var(--grape); }
+}
+@utility btn-mango {
+  background: var(--mango); color: var(--plum);
+  &:hover { background: var(--warm); }
+}
+@utility btn-ghost {
+  border: 1.5px solid currentColor; background: transparent;
+  &:hover { background: var(--plum); color: var(--cream); border-color: var(--plum); }
+}
+@utility chip {
+  border: 1.5px solid var(--border);
+  border-radius: 999px;
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all .2s;
+  &:hover { border-color: var(--plum); }
+  &[aria-pressed="true"], &[aria-checked="true"] { background: var(--plum); color: var(--cream); border-color: var(--plum); }
+}

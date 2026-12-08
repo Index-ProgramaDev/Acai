@@ -1,0 +1,1 @@
+﻿- Business contact data lives only in src/config/site.ts; prices and pricing logic live only in src/lib/menu.ts (single source of truth, covered by src/test/pricing.test.ts).
