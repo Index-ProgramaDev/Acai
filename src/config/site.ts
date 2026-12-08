@@ -9,9 +9,9 @@ export const site = {
   address: "Rua do Sol Nascente, 142 — Casa Forte, Recife, PE",
   hours: "Terça a domingo, das 14h às 22h30",
   hoursShort: "Ter–Dom · 14h–22h30",
-  phone: "(81) 90000-0000",
+  phone: "(81) 98743-2061",
   /** Número no formato internacional, só dígitos (fictício). */
-  whatsapp: "5581900000000",
+  whatsapp: "5581987432061",
   instagram: "benditapolpa",
   service: "Entrega e retirada no balcão",
   mapsUrl:
