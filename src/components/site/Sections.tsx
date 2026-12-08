@@ -84,18 +84,6 @@ export function Location() {
             <div><dt className="eyebrow text-muted-foreground">Atendimento</dt><dd className="mt-1 font-medium">{site.service}</dd></div>
           </dl>
           <a href={site.mapsUrl} target="_blank" rel="noreferrer" className="btn btn-plum mt-8"><MapPin className="h-4 w-4" /> Traçar rota</a>
-
-          <div className="mt-12 rounded-md bg-warm p-6">
-            <p className="eyebrow text-muted-foreground">Área de entrega (ilustrativa)</p>
-            <div className="relative mt-5 aspect-[16/9] overflow-hidden rounded-sm bg-secondary">
-              <span aria-hidden className="absolute left-1/2 top-1/2 h-[85%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-dashed border-grape/40" />
-              <span aria-hidden className="absolute left-1/2 top-1/2 h-[50%] aspect-square -translate-x-1/2 -translate-y-1/2 rounded-full bg-guava/30" />
-              <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-plum px-3 py-1 text-xs font-bold text-plum-foreground">Bendita</span>
-            </div>
-            <ul className="mt-5 flex flex-wrap gap-2 text-sm">
-              {site.deliveryAreas.map((a) => <li key={a} className="rounded-full border px-3 py-1">{a}</li>)}
-            </ul>
-          </div>
         </Reveal>
 
         <Reveal delay={0.1}>
